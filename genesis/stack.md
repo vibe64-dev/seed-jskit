@@ -68,10 +68,10 @@
 
 ### Output `test-app`
 
-- Startup typical MiB: `1024`
-- Startup high MiB: `1536`
-- Running typical MiB: `768`
-- Running high MiB: `1536`
+- Startup typical MiB: `704`
+- Startup high MiB: `832`
+- Running typical MiB: `320`
+- Running high MiB: `384`
 
 ### Workspace setup
 
