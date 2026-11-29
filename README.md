@@ -106,7 +106,9 @@ clash with a different hub account are refused and listed.
 `tools/preview-identity` and the Stack's `#### Preview identity` block let an
 editor's Preview sign in as an existing hub account you name. It works only
 when the host supplies `AUTH_DEV_BYPASS_ENABLED` and `AUTH_DEV_BYPASS_SECRET`
-for that run, from this computer, and never in production.
+for that run, from this computer, and never in production. Test Preview
+declares none: each of its hubs starts on a fresh copy of the browser-test
+database, which holds no accounts, and the browser tests create their own.
 
 ## Use through Genesis
 
@@ -143,7 +145,10 @@ unchanged, and start one hub per Playwright worker, each with its own address
 and its own copy of `BROWSER_TEST_DB_NAME` (`<name>`, `<name>_1`, ...) restored
 by `tests/browser/workers.js`, and a fixed test-only hub secret; the hub refuses
 keys made with another one. Grant the database user the test databases and
-their numbered copies (`accounts_hub_%`).
+their numbered copies (`accounts_hub_%`). In Vibe64 the same suite runs on the
+Stack's Test Preview target, `test-app`, which serves those hubs through `jskit
+browser-test-server`: `vibe64-helper playwright --target test-app npm-run
+test:e2e`.
 `tests/server/hub-persistence.integration.test.js` checks that an account and
 its password survive a restart.
 
