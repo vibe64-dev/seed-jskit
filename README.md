@@ -62,7 +62,10 @@ Preview login is included: `tools/preview-identity` and the Stack's
 existing account you name in its Preview identity menu. Register the accounts
 first; the starter never creates users. The exchange stays disabled unless the
 host supplies `AUTH_DEV_BYPASS_ENABLED` and `AUTH_DEV_BYPASS_SECRET` for that
-run, so it is inert in production and when you run the app yourself.
+run, so it is inert in production and when you run the app yourself. Test
+Preview declares no Preview identity: each of its servers starts on a fresh
+copy of the browser-test database, which holds no accounts, and the browser
+tests register their own.
 
 The Stack's memory estimates are initial development planning hints for the
 Node application and workspace setup, not measured requirements or memory limits.
@@ -84,7 +87,8 @@ Browser tests use the database server you provide. `BROWSER_TEST_DB_NAME` names 
 start one server per Playwright worker within the machine's test budget, each on its own copy of that database
 (`<name>`, `<name>_1`, ...) restored from a snapshot of the migrations' schema (`tests/browser/workers.js`); every
 run ends with its 10 slowest tests. Grant the database user the test databases and their numbered copies
-(`account_app_%`).
+(`account_app_%`). In Vibe64 the same suite runs on the Stack's Test Preview target, `test-app`, which serves
+those servers through `jskit browser-test-server`: `vibe64-helper playwright --target test-app npm-run test:e2e`.
 
 ### Database integration check
 
