@@ -55,6 +55,7 @@ npm run test:e2e
 a raw colour, an MDI icon, an outlined card or a theme without a dark scheme as well.
 
 The browser suite checks home, settings, and adaptive navigation at compact, medium, and expanded widths.
+In Vibe64 it runs on the Stack's Test Preview target, `test-app` (see `docs/colleague-usage/testing.md`).
 
 The starter follows the published JSKIT shell foundation and package-owned
 source patterns. It contains no installed dependencies or generated account

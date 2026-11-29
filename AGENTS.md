@@ -56,7 +56,7 @@ the test target's declaration.
 
 Database and tests are ready after the declared Workspace setup. Use
 `npm test` (every server test, the database integration test included),
-`npm run test:client`, or `vibe64-helper playwright --target browser-tests test`
+`npm run test:client`, or `vibe64-helper playwright --target test-app npm-run test:e2e`
 in Vibe64. Name a database test `<name>.integration.test.js`. TEST_DB_NAME and
 BROWSER_TEST_DB_NAME are resource bindings. See
 `docs/colleague-usage/testing.md`; do not invent database setup.

@@ -11,7 +11,6 @@ included; client and browser tests have their own commands.
 - `scripts/prepare-database.js`
 - Main: `playwright.config.mjs`
 - `tests/browser/workers.js`
-- `bin/develop-test-app.js`
 - `tests/server/database.integration.test.js`
 - `docs/colleague-usage/testing.md`
 
@@ -33,6 +32,6 @@ Both refuse the normal database, each other's databases and production mode;
 the migrations are replayed only when one changes. Standalone Playwright
 (`browserTestConfig()` from `@jskit-ai/jskit-catalog/browser-tests`) builds the
 production frontend once and starts one server and database per worker. The
-declared browser-tests target (`develop:test`) runs the development launcher on
-its own restored copy, advertises test data and uses the host's assigned
-address. Managed Playwright uses the supplied Preview.
+declared `test-app` target (Test Preview) runs the same servers through `jskit
+browser-test-server` on the host's `{host}`, `{port}` and `{workers}` and
+advertises test data; managed Playwright runs the suite on those servers.

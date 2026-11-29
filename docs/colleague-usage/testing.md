@@ -28,10 +28,12 @@ even when a check fails. Name a new database test
 in `.test.js`.
 
 For browser checks in Vibe64, ask the coding agent to run
-`vibe64-helper playwright --target browser-tests test`. The declared **Browser
-test app** restores `BROWSER_TEST_DB_NAME` from the stored snapshot of the
-migrations' schema, so no test rows survive, and starts the app; the
-migrations are replayed only when one changes. The starter has no required
+`vibe64-helper playwright --target test-app npm-run test:e2e`. The declared
+**Test Preview** target runs `jskit browser-test-server`: the production
+build, built once and reused while its sources are unchanged, and one server
+per Playwright worker, each on its own copy of `BROWSER_TEST_DB_NAME` restored
+from the stored snapshot of the migrations' schema, so no test rows survive;
+the migrations are replayed only when one changes. The starter has no required
 baseline rows; add a fixture `seed` in `tests/browser/workers.js` when features
 need them. The amber **Test Preview** bar
 identifies this target. Vibe64 restores the previous Preview afterward; a red

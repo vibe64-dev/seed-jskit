@@ -16,7 +16,6 @@
     "server:home": "SERVER_SURFACE=home node ./bin/server.js",
     "start": "node ./bin/server.js",
     "develop": "node ./bin/develop.js",
-    "develop:test": "node ./bin/develop-test-app.js",
     "db:prepare": "node ./scripts/prepare-database.js",
     "db:migrate": "knex --knexfile ./knexfile.js migrate:latest",
     "db:migrate:rollback": "knex --knexfile ./knexfile.js migrate:rollback",

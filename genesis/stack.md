@@ -66,12 +66,12 @@
 - URL path: `/`
 - Ready when: `GET` `/api/health` returns `200`
 
-### Target `browser-tests`: Browser test app
+### Target `test-app`: Test Preview
 
 - Mode: `interactive`
 - Data: `test`
 - Runtimes: `nodejs`
-- Run `Develop test app`: `npm` `run` `develop:test`
+- Run `Serve on the test database`: `node_modules/.bin/jskit` `browser-test-server` `{host}` `{port}` `{workers}`
 
 #### Presentation
 
@@ -82,6 +82,13 @@
 ## Resource estimates
 
 ### Output `app`
+
+- Startup typical MiB: `1024`
+- Startup high MiB: `1536`
+- Running typical MiB: `768`
+- Running high MiB: `1536`
+
+### Output `test-app`
 
 - Startup typical MiB: `1024`
 - Startup high MiB: `1536`
