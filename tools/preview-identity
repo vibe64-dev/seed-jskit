@@ -2,4 +2,10 @@
 
 import { runManagedPreviewIdentityCommand } from "@jskit-ai/auth-web/server/managedPreviewIdentity";
 
-process.exitCode = await runManagedPreviewIdentityCommand();
+// Vibe64's protocol id (the Stack's Preview identity block names the same one); Vibe64 reaches the app on loopback,
+// and supplies the two exchange values in this process's environment.
+process.exitCode = await runManagedPreviewIdentityCommand({
+  protocol: "vibe64.preview-identity.command.v1",
+  localHostnames: [],
+  env: process.env
+});
