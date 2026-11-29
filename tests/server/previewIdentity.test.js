@@ -34,8 +34,8 @@ test("the Preview identity command answers Vibe64's protocol, exchanging only wi
   assert.deepEqual(answer(origin, {}), {
     protocol: PROTOCOL, requestId: "request-1", ok: false, code: "jskit_managed_preview_identity_disabled"
   });
-  // With both values it signs the browser out at the target, which here answers nothing.
+  // With both values it signs the browser out at the target, which here answers nothing: unreachable, not refused.
   assert.deepEqual(answer(origin, { AUTH_DEV_BYPASS_ENABLED: "true", AUTH_DEV_BYPASS_SECRET: "test-only-exchange-secret" }), {
-    protocol: PROTOCOL, requestId: "request-1", ok: false, code: "jskit_managed_preview_identity_failed"
+    protocol: PROTOCOL, requestId: "request-1", ok: false, code: "jskit_managed_preview_identity_unreachable"
   });
 });
