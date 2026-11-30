@@ -43,7 +43,7 @@
     "@jskit-ai/kernel": "0.2.38",
     "@jskit-ai/material-web": "0.1.17",
     "@jskit-ai/oidc-issuer-core": "0.1.65",
-    "@jskit-ai/shell-web": "0.2.66",
+    "@jskit-ai/shell-web": "0.2.67",
     "@local/main": "0.1.0",
     "@tanstack/vue-query": "^5.103.1",
     "@vue/devtools-api": "^8.2.1",
@@ -55,8 +55,8 @@
     "vuetify": "^4.3.0"
   },
   "devDependencies": {
-    "@jskit-ai/config-eslint": "0.1.255",
-    "@jskit-ai/jskit-catalog": "0.2.136",
+    "@jskit-ai/config-eslint": "0.1.256",
+    "@jskit-ai/jskit-catalog": "0.2.138",
     "@playwright/test": "1.61.1",
     "@vitejs/plugin-vue": "^6.0.9",
     "eslint": "^10.11.0",
