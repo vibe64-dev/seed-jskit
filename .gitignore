@@ -11,3 +11,9 @@ types/typed-router.d.ts
 !.env.example
 
 .genesis/
+
+# Genesis writes its own Agent Skill copies here, from the Genesis that runs it; genesis skills sync regenerates them
+/.agents/skills/genesis-*/
+/.agents/skills/.genesis-managed.json
+/.claude/skills/genesis-*
+/.opencode/plugins/genesis-project-guidance.js
