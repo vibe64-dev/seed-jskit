@@ -58,9 +58,9 @@
     "vuetify": "^4.3.0"
   },
   "devDependencies": {
-    "@jskit-ai/agent-docs": "0.1.391",
+    "@jskit-ai/agent-docs": "0.1.393",
     "@jskit-ai/config-eslint": "0.1.256",
-    "@jskit-ai/jskit-catalog": "0.2.143",
+    "@jskit-ai/jskit-catalog": "0.2.145",
     "@playwright/test": "1.61.1",
     "@vitejs/plugin-vue": "^6.0.9",
     "eslint": "^10.11.0",
@@ -73,5 +73,10 @@
     "fsevents@2.3.2": true,
     "fsevents@2.3.3": true,
     "vue-demi@0.14.10": true
+  },
+  "overrides": {
+    "engine.io-client": {
+      "ws": "^8.23.0"
+    }
   }
 }
