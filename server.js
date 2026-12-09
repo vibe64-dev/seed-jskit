@@ -1,6 +1,10 @@
 import Fastify from "fastify";
 import SerializerSelector from "@fastify/fast-json-stringify-compiler";
-import { createCachedResponseSerializerFactory, resolveTrustedProxies } from "@jskit-ai/kernel/server/http";
+import {
+  createCachedResponseSerializerFactory,
+  createWebBuildResponses,
+  resolveTrustedProxies
+} from "@jskit-ai/kernel/server/http";
 import fastifyStatic from "@fastify/static";
 import { resolveRuntimeEnv } from "./server/lib/runtimeEnv.js";
 import { existsSync, readFileSync } from "node:fs";
@@ -108,6 +112,8 @@ async function createServer({ runtimeEnv }) {
   const distRoot = path.resolve(appRoot, "dist");
   const hasWebBuild = existsSync(path.resolve(distRoot, SPA_INDEX_FILE));
   const spaDocument = hasWebBuild ? readFileSync(path.resolve(distRoot, SPA_INDEX_FILE), "utf8") : "";
+  // Content-hashed files kept for good and compressed, the page revalidated on every load.
+  const webBuild = createWebBuildResponses({ distRoot });
   const runtime = await createInstalledRuntime({
     appRoot,
     profile: resolveRuntimeProfileFromSurface({
@@ -159,7 +165,7 @@ async function createServer({ runtimeEnv }) {
     if (hasFileExtension(pathname)) {
       const staticFilePath = toStaticFilePath(pathname);
       if (hasWebBuild && staticFilePath && canServeStaticFile(distRoot, staticFilePath)) {
-        return reply.sendFile(staticFilePath);
+        return webBuild.sendFile(reply, staticFilePath);
       }
       return reply.code(404).send({
         message: `Route ${method}:${pathname} not found`,
@@ -172,7 +178,7 @@ async function createServer({ runtimeEnv }) {
         error: "Frontend build is not available. Run `npm run build`."
       });
     }
-    return reply.type("text/html; charset=utf-8").send(spaDocument);
+    return webBuild.sendDocument(reply, spaDocument);
   });
 
   app.log.info(
