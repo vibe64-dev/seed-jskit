@@ -92,4 +92,4 @@
 
 ## Workspace setup
 
-- Prepare `Install dependencies` with `nodejs` when `package.json` exists: `npm` `ci`
+- Prepare `Install dependencies` from `package.json` `package-lock.json` `packages/*/package.json` with `nodejs` when `package.json` exists: `npm` `ci`
