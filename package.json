@@ -26,7 +26,7 @@
     "lint": "eslint .",
     "test": "jskit test --databases",
     "test:client": "vitest run tests/client",
-    "test:e2e": "playwright test tests/e2e",
+    "test:e2e": "playwright test",
     "db:prepare": "node ./scripts/prepare-database.js",
     "db:migrate": "knex --knexfile ./knexfile.js migrate:latest",
     "db:migrate:rollback": "knex --knexfile ./knexfile.js migrate:rollback",
