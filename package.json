@@ -30,7 +30,7 @@
     "lint": "eslint .",
     "test": "jskit test --databases",
     "test:client": "vitest run tests/client",
-    "test:e2e": "playwright test tests/e2e",
+    "test:e2e": "playwright test",
     "jskit:update": "npx --yes @jskit-ai/jskit-catalog@latest update",
     "jskit:check": "jskit check",
     "jskit:check:m3": "jskit check m3",
