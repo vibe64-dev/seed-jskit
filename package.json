@@ -58,9 +58,9 @@
     "vuetify": "^4.3.0"
   },
   "devDependencies": {
-    "@jskit-ai/agent-docs": "0.1.441",
+    "@jskit-ai/agent-docs": "0.1.443",
     "@jskit-ai/config-eslint": "0.1.260",
-    "@jskit-ai/jskit-catalog": "0.2.193",
+    "@jskit-ai/jskit-catalog": "0.2.195",
     "@playwright/test": "1.61.1",
     "@vitejs/plugin-vue": "^6.0.9",
     "eslint": "^10.11.0",
