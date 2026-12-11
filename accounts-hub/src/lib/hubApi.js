@@ -1,3 +1,4 @@
+import { appFetch } from "@jskit-ai/http-runtime/client";
 import { leaveApp, reloadAppPage } from "@jskit-ai/shell-web/client/navigation/documentNavigation";
 
 /** Talks to the hub's own API. State-changing calls carry x-hub-request, which other sites cannot send. */
@@ -15,7 +16,7 @@ async function hubRequest(path, { method = "GET", body } = {}) {
   if (method !== "GET") headers["x-hub-request"] = "1";
   let response;
   try {
-    response = await fetch(path, {
+    response = await appFetch(path, {
       method,
       credentials: "same-origin",
       headers,

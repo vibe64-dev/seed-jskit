@@ -11,7 +11,7 @@ Supplies the operational entrypoints needed to prepare and run the hub.
 - `bin/develop.js`
 - `server/lib/runtimeEnv.js`
 - `tools/preview-identity`
-- `tests/server/smoke.test.js`
+- `tests/server/smoke.integration.test.js`
 
 ## Public contract
 

@@ -20,7 +20,7 @@ included. It runs `jskit test --databases`, which runs the files in parallel,
 as many at a time as the machine's test budget allows, each on its own copy of
 `TEST_DB_NAME` restored from a snapshot of the migrations' schema. The normal
 and browser databases are refused. For one server file run
-`npm test -- tests/server/smoke.test.js`. Run client tests with
+`npm test -- tests/server/smoke.integration.test.js`. Run client tests with
 `npm run test:client`. `tests/server/database.integration.test.js` checks
 migration idempotence, persistence and rollback; its fixture table is removed
 even when a check fails. Name a new database test

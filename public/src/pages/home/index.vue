@@ -2,12 +2,13 @@
 import { computed } from "vue";
 import { useQuery } from "@tanstack/vue-query";
 import { usePaths } from "@jskit-ai/shell-web/client/navigation/usePaths";
+import { appFetch } from "@jskit-ai/http-runtime/client";
 
 const paths = usePaths();
 const healthQuery = useQuery({
   queryKey: ["shell-web", "health"],
   queryFn: async () => {
-    const response = await fetch("/api/health");
+    const response = await appFetch("/api/health");
     if (!response.ok) {
       throw new Error("Health request failed.");
     }
