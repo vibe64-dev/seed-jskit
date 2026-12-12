@@ -38,12 +38,12 @@
   "dependencies": {
     "@fastify/fast-json-stringify-compiler": "^5.1.0",
     "@fastify/static": "^10.1.4",
-    "@jskit-ai/database-runtime-mysql": "0.1.312",
-    "@jskit-ai/http-runtime": "0.2.58",
-    "@jskit-ai/kernel": "0.2.55",
+    "@jskit-ai/database-runtime-mysql": "0.1.315",
+    "@jskit-ai/http-runtime": "0.2.59",
+    "@jskit-ai/kernel": "0.2.56",
     "@jskit-ai/material-web": "0.1.23",
-    "@jskit-ai/oidc-issuer-core": "0.1.95",
-    "@jskit-ai/shell-web": "0.2.91",
+    "@jskit-ai/oidc-issuer-core": "0.1.98",
+    "@jskit-ai/shell-web": "0.2.92",
     "@local/main": "0.1.0",
     "@tanstack/vue-query": "^5.103.1",
     "@vue/devtools-api": "^8.2.1",
@@ -55,8 +55,8 @@
     "vuetify": "^4.3.0"
   },
   "devDependencies": {
-    "@jskit-ai/config-eslint": "0.1.260",
-    "@jskit-ai/jskit-catalog": "0.2.197",
+    "@jskit-ai/config-eslint": "0.1.261",
+    "@jskit-ai/jskit-catalog": "0.2.202",
     "@playwright/test": "1.61.1",
     "@vitejs/plugin-vue": "^6.0.9",
     "eslint": "^10.11.0",
