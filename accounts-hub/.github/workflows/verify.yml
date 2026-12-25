@@ -8,6 +8,9 @@ on:
     - cron: "29 19 * * *" # 19:29 UTC
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   # A scheduled run bills even when nothing changed, so it first compares the branch with the commit the previous run
   # of this workflow checked, and verification is skipped when they are the same. A manual run always verifies.
