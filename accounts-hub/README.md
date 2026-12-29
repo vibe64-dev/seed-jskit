@@ -105,7 +105,13 @@ clash with a different hub account are refused and listed.
 ## Preview sign-in
 
 `tools/preview-identity` and the Stack's `#### Preview identity` block let an
-editor's Preview sign in as an existing hub account you name. It works only
+editor's Preview sign in as an existing hub account you name. A new project
+signs in from the first Preview: `npm run develop` makes the development test
+account `tester@example.com` (`server/lib/developmentAccount.js`), an ordinary
+person and never the owner, on its database when it is missing, and
+`.vibe64/preview-identities.json` names it `tester`, the default identity. It is
+made only with `APP_ENV` `development` or `test`, refused with any other, and has
+a random password nobody keeps. The exchange works only
 when the host supplies `AUTH_DEV_BYPASS_ENABLED` and `AUTH_DEV_BYPASS_SECRET`
 for that run, from this computer, and never in production. Test Preview
 declares none: each of its hubs starts on a fresh copy of the browser-test

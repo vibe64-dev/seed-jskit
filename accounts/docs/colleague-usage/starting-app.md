@@ -6,10 +6,12 @@ the application source and its complete Genesis contracts to the session;
 use **Save** to keep that work in the project. Setup and Preview run the
 operations declared in the starter's Stack.
 
-The starter includes Preview login. After you register an account in the
-Preview, name it in the Preview identity menu (by its email) and Preview can
-sign in as it. Which accounts appear there is your choice; the starter never
-creates users.
+The starter includes Preview login. Preview signs in from the start as
+`tester`, a development test account (`tester@example.com`) that the app makes
+on its development database when Preview starts; it is never made in staging or
+production. After you register an account of your own, name it in the Preview
+identity menu (by its email) and Preview can sign in as it too. Which other
+accounts appear there is your choice.
 
 When you deploy the app, Deploy generates its session secret and the first
 account's setup code. On an empty production database the first registration

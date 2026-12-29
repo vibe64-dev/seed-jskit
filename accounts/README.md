@@ -59,8 +59,14 @@ prove that its external services are available.
 
 Preview login is included: `tools/preview-identity` and the Stack's
 `#### Preview identity` block let Vibe64's Preview sign its browser in as an
-existing account you name in its Preview identity menu. Register the accounts
-first; the starter never creates users. The exchange stays disabled unless the
+existing account you name in its Preview identity menu. A new project signs in
+from the first Preview: `npm run develop` makes the development test account
+`tester@example.com` (`server/lib/developmentAccount.js`) on its database when
+it is missing, and `.vibe64/preview-identities.json` names it `tester`, the
+default identity. It is made only with `APP_ENV` `development` or `test`, and
+refused with any other, staging and production included; it has a random
+password nobody keeps, so only the Preview's exchange signs in as it. Name your
+own accounts in the menu after registering them. The exchange stays disabled unless the
 host supplies `AUTH_DEV_BYPASS_ENABLED` and `AUTH_DEV_BYPASS_SECRET` for that
 run, so it is inert in production and when you run the app yourself. Test
 Preview declares no Preview identity: each of its servers starts on a fresh

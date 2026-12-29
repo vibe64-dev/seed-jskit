@@ -33,7 +33,19 @@
 
 ## Verification
 
-- Verify `application`: `npm` `run` `verify`
+- Verify `jskit check`: `npm` `run` `jskit:check`
+- Verify `lint`: `npm` `run` `lint`
+- Verify `node tests`: `npm` `test`
+- Verify `client tests`: `npm` `run` `test:client`
+- Verify `browser tests on the production build`: `npm` `run` `test:e2e`
+- Verify `migration history`: `node_modules/.bin/jskit` `migration-history`
+
+## Test files
+
+- Files of `node tests` matching `tests/server/**/*.test.js`: `npm` `test` `--`
+- Files of `client tests` matching `tests/client/**/*.vitest.js`: `npm` `exec` `--no` `--` `vitest` `run`
+- Files of `browser tests on the production build` matching `tests/e2e/**/*.spec.ts`: `npm` `run` `test:e2e` `--`
+- Lint of `lint`: `npm` `exec` `--no` `--` `eslint`
 
 ## Connected development
 

@@ -1,0 +1,10 @@
+{
+  "identities": [
+    {
+      "name": "tester",
+      "type": "email",
+      "value": "tester@example.com"
+    }
+  ],
+  "version": 1
+}

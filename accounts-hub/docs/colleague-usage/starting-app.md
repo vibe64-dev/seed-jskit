@@ -31,9 +31,12 @@ If one is missing, Preview's log shows one sentence naming it. In the Preview,
 create the account with your owner email and confirm it; then **Setup** lists
 what is still missing before your apps rely on the hub.
 
-The starter includes Preview login. After an account exists, name it in the
-Preview identity menu (by its email) and Preview can sign in as it. The
-starter never creates accounts.
+The starter includes Preview login. Preview signs in from the start as
+`tester`, a development test account (`tester@example.com`) that the hub makes
+on its development database when Preview starts: an ordinary person, never the
+owner, and never made in staging or production. After another account exists,
+name it in the Preview identity menu (by its email) and Preview can sign in as
+it too.
 
 If import reports missing Stack contracts while the destination project is
 still empty, the rejected starter needs repair. Once the starter is corrected,

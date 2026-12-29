@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { startServer } from "../server.js";
+import { seedDevelopmentAccount } from "../server/lib/developmentAccount.js";
 
 const LOOPBACK_HOST = "127.0.0.1";
 
@@ -41,6 +42,12 @@ process.once("SIGTERM", () => requestShutdown("SIGTERM"));
 try {
   apiServer = await startServer({ host: LOOPBACK_HOST, port: 0 });
   const apiPort = requiredPort(apiServer.server.address()?.port);
+  // The account Preview signs in as (.vibe64/preview-identities.json's `tester`), on this server's own database. Without
+  // it the Preview still runs, signed out, so a failure is only reported.
+  await seedDevelopmentAccount({ app: apiServer, env: process.env }).then(
+    ({ created, email }) => console.log(`${created ? "Created" : "Kept"} the development test account ${email}.`),
+    (error) => console.error(`The development test account was not made: ${error.message}`)
+  );
   // Vite runs directly under node rather than through `npm run dev`: npm exits on SIGTERM without stopping
   // the script it started, which left Vite serving the port after this launcher stopped.
   const vitePackageFile = createRequire(import.meta.url).resolve("vite/package.json");
