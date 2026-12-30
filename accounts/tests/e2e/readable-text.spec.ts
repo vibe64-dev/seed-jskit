@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { expect, test, type Page } from "@playwright/test";
+import { confirmationCodeField, confirmEmail } from "./confirmEmail.ts";
 
 const SCHEMES = Object.freeze(["light", "dark"] as const);
 const WIDTHS = Object.freeze([390, 1280]);
@@ -123,10 +124,10 @@ test("signed out and signed in, every text is readable on its background in ligh
   await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByLabel("Confirm password", { exact: true }).fill(password);
   await page.getByTestId("auth-submit").click();
-  // Registering waits for the email address to be confirmed; outside production the page offers the link.
-  await expect(page.getByTestId("auth-confirmation-dev-confirm")).toBeVisible();
+  // Registering waits for the email address to be confirmed; outside production the page shows the code.
+  await expect(confirmationCodeField(page)).toBeVisible();
   await expectReadable(page, "light 1280px email confirmation");
-  await page.getByTestId("auth-confirmation-dev-confirm").click();
+  await confirmEmail(page);
   await expect(page).toHaveURL(/\/home/u);
 
   await inEachScheme(page, async (where) => {

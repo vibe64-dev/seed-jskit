@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { expect, test, type Page } from "@playwright/test";
+import { confirmEmail } from "./confirmEmail.ts";
 
 // What the shell draws again, part by part, as a person resizes the window, within one size class and into another:
 // the layout (the shell's ShellLayout), its app bar, drawer and main area, and the page. src/components/ShellLayout.vue
@@ -132,8 +133,8 @@ async function openHome(page: Page) {
   await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByLabel("Confirm password", { exact: true }).fill(password);
   await page.getByTestId("auth-submit").click();
-  // Registering waits for the email address to be confirmed; outside production the page offers the link.
-  await page.getByTestId("auth-confirmation-dev-confirm").click();
+  // Registering waits for the email address to be confirmed; outside production the page shows the code.
+  await confirmEmail(page);
   await expect(page).toHaveURL(/\/home/u);
   await page.setViewportSize(COMPACT);
   await expect(page.getByRole("link", { name: "Manage account" })).toBeVisible();
